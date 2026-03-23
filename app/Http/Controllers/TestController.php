@@ -14,4 +14,19 @@ class TestController extends Controller
     {
         return $num1 + $num2;
     }
+    public function showw() { 
+	    return view('test'); 
+	}
+    public function showUser()
+{
+    $name = 'Semen';
+    $surname = 'Lebedev';
+
+    return view('test.test', [
+        'name' => $name,
+        'surname' => $surname
+    ]);
+    }
 }
+
+
