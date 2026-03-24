@@ -55,6 +55,38 @@ public function task53()
         'val3' => 'Отчество'
     ]);
 }
+public function day()
+{
+    $day = 2; 
+
+    return view('test.day', [
+        'day' => $day
+    ]);
+}
+public function season()
+{
+    $month = 3;
+
+    return view('test.season', [
+        'month' => $month
+    ]);
+}
+public function ageCheck()
+{
+    $age = 19; 
+
+    return view('test.age', [
+        'age' => $age
+    ]);
+}
+public function numbers()
+{
+    $arr = [1, 4, 7, 8];
+
+    return view('test.numbers', [
+        'arr' => $arr
+    ]);
+}
 }
 
 

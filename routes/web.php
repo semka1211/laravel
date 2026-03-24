@@ -55,3 +55,7 @@ Route::get('/usesr', [TestController::class, 'showUser']);
 Route::get('/person', [TestController::class, 'showPerson']);
 Route::get('/t52', [TestController::class, 't52']);
 Route::get('/task53', [TestController::class, 'task53']);
+Route::get('/day', [TestController::class, 'day']);
+Route::get('/season', [TestController::class, 'season']);
+Route::get('/age', [TestController::class, 'ageCheck']);
+Route::get('/numbers', [TestController::class, 'numbers']);
