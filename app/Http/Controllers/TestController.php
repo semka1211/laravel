@@ -87,6 +87,56 @@ public function numbers()
         'arr' => $arr
     ]);
 }
+public function foreach()
+{
+    $arr = [1, 2, 3, 4, 5];
+
+    return view('foreach.foreach', [
+        'arr' => $arr
+    ]);
+}
+public function seventwo()
+{
+    $arr = ['apple', 'banana', 'orange'];
+
+    return view('foreach.seventwo', [
+        'arr' => $arr
+    ]);
+}
+public function sevensix()
+{
+    $arr = [1, 2, 3, 4, 5, 6];
+
+    return view('foreach.sevensix', [
+        'arr' => $arr
+    ]);
+}
+public function sevenseven()
+{
+    $data = [1, 2, 3];
+
+    return view('foreach.sevenseven', [
+        'data' => $data
+    ]);
+}
+ public function sevennine()
+    {
+        $sevennine = [
+            ['name' => 'user1', 'surname' => 'surname1', 'salary' => 1000],
+            ['name' => 'user2', 'surname' => 'surname2', 'salary' => 2000],
+            ['name' => 'user3', 'surname' => 'surname3', 'salary' => 3000],
+        ];
+        return view('foreach.sevennine', compact('sevennine'));
+    }
+ public function forelse()
+    {
+        $arr = ['apple', 'banana', 'cherry'];
+        return view('foreach.forelse', compact('arr'));
+    }
+ public function for()
+    {
+        return view('foreach.for');
+    }
 }
 
 
