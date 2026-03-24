@@ -27,6 +27,34 @@ class TestController extends Controller
         'surname' => $surname
     ]);
     }
+    public function showPerson()
+{
+    $name = 'Semen';
+    $age = 20;
+    $salary = 1000;
+
+    return view('test.person', [
+        'name' => $name,
+        'age' => $age,
+        'salary' => $salary
+    ]);
+}
+public function t52()
+{
+    $class = 'red-text';
+
+    return view('test.t52', [
+        'class' => $class
+    ]);
+}
+public function task53()
+{
+    return view('test.t53', [
+        'val1' => 'Имя',
+        'val2' => 'Фамилия',
+        'val3' => 'Отчество'
+    ]);
+}
 }
 
 

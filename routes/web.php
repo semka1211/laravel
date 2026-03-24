@@ -52,3 +52,6 @@ Route::get('/employee/{id}/{field}/', [EmployeeController::class, 'showField'])
 ->where(['id' => '[0-9]+','field' => 'name|surname|salary']);
 Route::get('/blade', [TestController::class, 'showw']);
 Route::get('/usesr', [TestController::class, 'showUser']);
+Route::get('/person', [TestController::class, 'showPerson']);
+Route::get('/t52', [TestController::class, 't52']);
+Route::get('/task53', [TestController::class, 'task53']);
