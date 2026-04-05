@@ -6,14 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-  public function up(): void
-{
-    Schema::create('articles', function (Blueprint $table) {
-        $table->id();
-        $table->string('title');           // заголовок статьи
-        $table->text('text');              // текст статьи
-        $table->timestamp('created_at')->useCurrent(); // дата создания
-        $table->timestamps();              // created_at + updated_at
-    });
-}
+    public function up(): void
+    {
+        Schema::create('articles', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');
+            $table->text('text');
+            $table->timestamps(); // Автоматически создаст created_at и updated_at
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('articles');
+    }
 };

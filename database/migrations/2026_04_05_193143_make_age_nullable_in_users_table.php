@@ -6,17 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-public function up(): void
-{
-    Schema::table('users', function (Blueprint $table) {
-        $table->integer('age')->nullable()->change();
-    });
-}
+    public function up(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            // Так как колонки нет, мы её создаем и сразу делаем nullable
+            $table->integer('age')->nullable();
+        });
+    }
 
-public function down(): void
-{
-    Schema::table('users', function (Blueprint $table) {
-        $table->integer('age')->nullable(false)->change();
-    });
-}
+    public function down(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn('age');
+        });
+    }
 };
