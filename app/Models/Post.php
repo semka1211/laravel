@@ -8,8 +8,7 @@ class Post extends Model
 {
     protected $table = 'posts';
     
-    protected $fillable = ['title', 'desc', 'text', 'date'];
-    protected $casts = [
-        'date' => 'datetime',
-    ];
+    protected $fillable = ['title', 'desc', 'text', 'date']; // ← Обязательно!
+    
+    protected $casts = ['date' => 'datetime'];
 }

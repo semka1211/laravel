@@ -77,3 +77,8 @@ Route::get('/post/all/{order?}/{dir?}', [PostController::class, 'getAll'])
 Route::get('/post/{id}', [PostController::class, 'getOne'])
     ->where('id', '[0-9]+')
     ->name('posts.one');
+Route::get('/post/new', [PostController::class, 'newPost'])->name('posts.new');
+Route::post('/post/new', [PostController::class, 'store'])->name('posts.store');
+Route::match(['get', 'post'], '/post/edit/{id}', [PostController::class, 'editPost'])
+    ->where('id', '[0-9]+')
+    ->name('posts.edit');
