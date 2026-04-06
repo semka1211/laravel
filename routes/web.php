@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
-
+use App\Http\Controllers\PostController;
 Route::get('/', function () {
     return view('welcome');
 });
@@ -71,3 +71,9 @@ Route::get('/task53', [UserController::class, 'task53']);
 Route::get('/task54', [UserController::class, 'task54']);
 Route::get('/task55', [UserController::class, 'task55']);
 Route::get('/task57', [UserController::class, 'task57']);
+Route::get('/post/all/{order?}/{dir?}', [PostController::class, 'getAll'])
+    ->where(['order' => '(id|title|date)', 'dir' => '(asc|desc)'])
+    ->name('posts.all');
+Route::get('/post/{id}', [PostController::class, 'getOne'])
+    ->where('id', '[0-9]+')
+    ->name('posts.one');
