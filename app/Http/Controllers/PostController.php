@@ -7,7 +7,9 @@ use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
-
+    /**
+     * Получение всех статей с сортировкой
+     */
     public function getAll($order = 'date', $dir = 'desc')
     {
         $allowedOrders = ['id', 'title', 'date'];
@@ -16,7 +18,6 @@ class PostController extends Controller
         }
         
         $dir = strtolower($dir) === 'asc' ? 'asc' : 'desc';
-        
         $posts = Post::orderBy($order, $dir)->get();
         
         return view('posts.all', [
@@ -26,18 +27,27 @@ class PostController extends Controller
         ]);
     }
 
+    /**
+     * Получение одной статьи по ID
+     */
     public function getOne($id)
     {
         $post = Post::findOrFail($id);
-        
         return view('posts.one', ['post' => $post]);
     }
+
+    /**
+     * Форма создания новой статьи
+     */
     public function newPost()
     {
         return view('posts.new');
     }
 
-    public function store(\Illuminate\Http\Request $request)
+    /**
+     * Сохранение новой статьи
+     */
+    public function store(Request $request)
     {
         $validated = $request->validate([
             'title' => 'required|max:255',
@@ -46,7 +56,7 @@ class PostController extends Controller
             'date' => 'required|date',
         ]);
 
-        \App\Models\Post::create([
+        Post::create([
             'title' => $validated['title'],
             'desc' => $validated['desc'],
             'text' => $validated['text'],
@@ -54,12 +64,15 @@ class PostController extends Controller
         ]);
 
         return redirect()->route('posts.all')
-            ->with('success', " Статья '{$validated['title']}' успешно добавлена!");
+            ->with('success', "✅ Статья '{$validated['title']}' успешно добавлена!");
     }
 
-    public function editPost(\Illuminate\Http\Request $request, $id)
+    /**
+     * Редактирование статьи
+     */
+    public function editPost(Request $request, $id)
     {
-        $post = \App\Models\Post::findOrFail($id);
+        $post = Post::findOrFail($id);
 
         if ($request->has('submit')) {
             $validated = $request->validate([
@@ -72,9 +85,44 @@ class PostController extends Controller
             $post->update($validated);
 
             return redirect()->route('posts.all')
-                ->with('success', " Статья #{$post->id} '{$post->title}' обновлена!");
+                ->with('success', "✅ Статья #{$post->id} '{$post->title}' обновлена!");
         }
 
         return view('posts.edit', ['post' => $post]);
+    }
+
+    /**
+     * Удаление статьи (Задачи 27.1-27.2)
+     */
+    public function delPost($id)
+    {
+        $post = Post::findOrFail($id);
+        $title = $post->title;
+        
+        $post->delete();
+        
+        return redirect()->route('posts.all')
+            ->with('success', "🗑 Статья '{$title}' удалена!");
+    }
+
+    /**
+     * Список мягко удалённых статей (Задача 27.4)
+     */
+    public function getDeletedPosts()
+    {
+        $posts = Post::onlyTrashed()->orderBy('deleted_at', 'desc')->get();
+        return view('posts.deleted', ['posts' => $posts]);
+    }
+
+    /**
+     * Восстановление удалённой статьи (Задачи 27.5-27.6)
+     */
+    public function restorePost($id)
+    {
+        $post = Post::withTrashed()->findOrFail($id);
+        $post->restore();
+        
+        return redirect()->route('posts.all')
+            ->with('success', "✅ Статья '{$post->title}' восстановлена!");
     }
 }

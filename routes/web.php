@@ -82,3 +82,10 @@ Route::post('/post/new', [PostController::class, 'store'])->name('posts.store');
 Route::match(['get', 'post'], '/post/edit/{id}', [PostController::class, 'editPost'])
     ->where('id', '[0-9]+')
     ->name('posts.edit');
+Route::delete('/post/del/{id}', [PostController::class, 'delPost'])
+    ->where('id', '[0-9]+')
+    ->name('posts.del');
+Route::get('/post/deleted', [PostController::class, 'getDeletedPosts'])->name('posts.deleted');
+Route::post('/post/restore/{id}', [PostController::class, 'restorePost'])
+    ->where('id', '[0-9]+')
+    ->name('posts.restore');
